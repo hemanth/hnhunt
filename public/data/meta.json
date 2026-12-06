@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-06T15:26:34Z",
+  "generated_at": "2026-12-06T15:39:06Z",
   "generated_date": "2026-12-06",
-  "total_launches": 6268,
-  "recent_launches": 1449,
-  "open_source_launches": 2626,
-  "enriched_threads": 4371,
+  "total_launches": 6270,
+  "recent_launches": 1451,
+  "open_source_launches": 2627,
+  "enriched_threads": 4544,
   "hf_dataset": "gnumanth/hnhunt",
   "topics": [
     {
       "id": "web",
-      "count": 2699
+      "count": 2700
     },
     {
       "id": "open-source",
-      "count": 2626
+      "count": 2627
     },
     {
       "id": "ai",
