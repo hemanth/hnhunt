@@ -175,12 +175,42 @@
     return list;
   }
 
+  function renderSkeleton() {
+    const widths = [
+      ["sk-w60", "sk-w40"],
+      ["sk-w75", "sk-w35"],
+      ["sk-w55", "sk-w45"],
+      ["sk-w70", "sk-w30"],
+      ["sk-w65", "sk-w40"],
+      ["sk-w50", "sk-w35"],
+    ];
+    return `
+      <div class="feed-skeleton" role="status" aria-label="Loading launches">
+        ${widths
+          .map(
+            ([a, b]) => `
+          <div class="skeleton-row">
+            <div class="sk-box"></div>
+            <div class="sk-lines">
+              <div class="sk-line ${a}"></div>
+              <div class="sk-line ${b}"></div>
+            </div>
+            <div class="sk-act"></div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   function renderRow(item) {
     const myVote = Number(state.myVotes[item.id] || 0);
     const score = netScore(item);
     const comments = totalComments(item);
     const mono = monogramChar(item.n, item.d);
     const primaryTopic = (item.tp || []).find((t) => t !== "open-source") || "";
+    const isTrending = score >= 150;
 
     return `
       <article class="launch-row" data-id="${item.id}" tabindex="0">
@@ -196,8 +226,9 @@
             <span>by ${esc(item.by)}</span>
             <span>·</span>
             <span>${esc(timeAgo(item.ts))}</span>
-            ${item.oss ? `<span class="badge-oss">oss</span>` : ""}
-            ${primaryTopic ? `<span class="badge-topic">${esc(primaryTopic)}</span>` : ""}
+            ${primaryTopic ? `<span>·</span><span class="meta-topic">${esc(primaryTopic)}</span>` : ""}
+            ${item.oss ? `<span>·</span><span class="meta-oss">open source</span>` : ""}
+            ${isTrending ? `<span class="badge-exception">trending</span>` : ""}
           </div>
         </div>
         <div class="launch-actions" data-stop="1">
@@ -454,8 +485,8 @@
         <span>by <strong>${esc(item.by)}</strong></span>
         <span>·</span>
         <span>${esc(item.d)}</span>
-        ${item.oss ? `<span class="badge-oss">open source</span>` : ""}
-        ${(item.tp || []).filter((t) => t !== "open-source").map((t) => `<span class="badge-topic">${esc(t)}</span>`).join("")}
+        ${item.oss ? `<span>·</span><span class="meta-oss">open source</span>` : ""}
+        ${(item.tp || []).filter((t) => t !== "open-source").map((t) => `<span>·</span><span class="meta-topic">${esc(t)}</span>`).join("")}
       </div>
 
       <div class="sheet-cta-bar">
@@ -596,7 +627,7 @@
       state.limit = PAGE_SIZE;
       state.focusIdx = -1;
       if (state.window === "all") {
-        els.feedContainer.innerHTML = `<div class="loading-state">Loading 2012–present Show HN Hall of Fame…</div>`;
+        els.feedContainer.innerHTML = renderSkeleton();
         await ensureFullCatalog();
       }
       renderFeed();
@@ -653,6 +684,14 @@
     if (ev.target.closest("[data-stop]")) return;
     const row = ev.target.closest(".launch-row");
     if (row) openSheet(Number(row.dataset.id));
+  });
+
+  els.feedContainer.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    const row = ev.target.closest(".launch-row");
+    if (!row || ev.target !== row) return;
+    ev.preventDefault();
+    openSheet(Number(row.dataset.id));
   });
 
   els.sheetBody.addEventListener("click", (ev) => {

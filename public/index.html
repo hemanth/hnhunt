@@ -142,11 +142,10 @@
           href="https://huggingface.co/datasets/gnumanth/hnhunt"
           target="_blank"
           rel="noopener noreferrer"
-          class="dataset-pill"
+          class="dataset-link"
           id="dataset-pill"
           title="Open daily Parquet dataset on Hugging Face"
         >
-          <span class="pulse-dot" aria-hidden="true"></span>
           <span id="meta-stat">daily dataset</span>
         </a>
       </div>
@@ -183,7 +182,7 @@
       <section class="intro" aria-label="Overview">
         <h1 class="intro-headline">Show HN, <em>hunted daily.</em></h1>
         <p class="intro-sub">
-          Maker-built tools and experiments from Hacker News, stripped to the essentials. Vote up or down, read maker notes, and talk.
+          Daily Show HN launches. Vote, read maker notes, and discuss.
         </p>
       </section>
 
@@ -223,7 +222,14 @@
       </div>
 
       <div id="feed-container" class="feed-container" aria-live="polite">
-        <div class="loading-state" id="loading-state">Loading daily Show HN feed…</div>
+        <div class="feed-skeleton" id="loading-state" role="status" aria-label="Loading daily Show HN feed">
+          <div class="skeleton-row"><div class="sk-box"></div><div class="sk-lines"><div class="sk-line sk-w60"></div><div class="sk-line sk-w40"></div></div><div class="sk-act"></div></div>
+          <div class="skeleton-row"><div class="sk-box"></div><div class="sk-lines"><div class="sk-line sk-w75"></div><div class="sk-line sk-w35"></div></div><div class="sk-act"></div></div>
+          <div class="skeleton-row"><div class="sk-box"></div><div class="sk-lines"><div class="sk-line sk-w55"></div><div class="sk-line sk-w45"></div></div><div class="sk-act"></div></div>
+          <div class="skeleton-row"><div class="sk-box"></div><div class="sk-lines"><div class="sk-line sk-w70"></div><div class="sk-line sk-w30"></div></div><div class="sk-act"></div></div>
+          <div class="skeleton-row"><div class="sk-box"></div><div class="sk-lines"><div class="sk-line sk-w65"></div><div class="sk-line sk-w40"></div></div><div class="sk-act"></div></div>
+          <div class="skeleton-row"><div class="sk-box"></div><div class="sk-lines"><div class="sk-line sk-w50"></div><div class="sk-line sk-w35"></div></div><div class="sk-act"></div></div>
+        </div>
       </div>
 
       <div class="load-more-wrap" id="load-more-wrap" hidden>
