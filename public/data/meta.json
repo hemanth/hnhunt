@@ -1,55 +1,55 @@
 {
-  "generated_at": "2027-01-01T14:45:17Z",
-  "generated_date": "2027-01-01",
-  "total_launches": 6717,
-  "recent_launches": 1648,
-  "open_source_launches": 2887,
-  "enriched_threads": 6118,
+  "generated_at": "2027-01-02T13:17:23Z",
+  "generated_date": "2027-01-02",
+  "total_launches": 6736,
+  "recent_launches": 1657,
+  "open_source_launches": 2899,
+  "enriched_threads": 6163,
   "hf_dataset": "gnumanth/hnhunt",
   "topics": [
     {
       "id": "open-source",
-      "count": 2887
+      "count": 2899
     },
     {
       "id": "web",
-      "count": 2828
+      "count": 2834
     },
     {
       "id": "ai",
-      "count": 1429
+      "count": 1431
     },
     {
       "id": "design",
-      "count": 617
+      "count": 615
     },
     {
       "id": "devtools",
-      "count": 565
+      "count": 566
     },
     {
       "id": "systems",
-      "count": 538
+      "count": 544
     },
     {
       "id": "games",
-      "count": 523
+      "count": 529
     },
     {
       "id": "data",
-      "count": 346
+      "count": 348
     },
     {
       "id": "cli",
-      "count": 318
+      "count": 317
     },
     {
       "id": "hardware",
-      "count": 194
+      "count": 193
     },
     {
       "id": "security",
-      "count": 171
+      "count": 173
     }
   ]
 }
